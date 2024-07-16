@@ -1,4 +1,4 @@
-# BITM - Basic IoT Threat Modeling
+# Introdução
 
 Com o crescente número de ataques cibernéticos e a complexidade cada vez maior dos sistemas de software, a segurança se tornou uma prioridade fundamental no desenvolvimento de software. A identificação precoce de possíveis ameaças e vulnerabilidades pode economizar tempo e recursos consideráveis, além de evitar danos significativos. É nesse contexto que o *Threat Modeling* (Modelagem de Ameaças) surge como uma abordagem sistemática para identificar, avaliar e mitigar ameaças potenciais aos sistemas de software.
 
