@@ -193,8 +193,6 @@ Os DFDs mostram o fluxo lógico dos dados pelo aplicativo, identificando compone
 
 O sistema foi representado a partir de três diagramas de fluxo de dados. A Figura [1](#fig:diagrama-sistema-iot){reference-type="ref" reference="fig:diagrama-sistema-iot"} apresenta uma visão geral do sistema IoT proposto, contendo o subsistema do dispositivo do microcontrolador que recebe dados do ambiente e os envia através do canal de comunicação LoRa MQTT para o subsistema representando o Gateway, que interage com os usuários e administradores do sistema.
 
-![ddd](https://raw.githubusercontent.com/luisfernandoads/BITM/main/dfd/sistema.svg)
-
 A Figura [2](#fig:diagrama-sistema-sensores){reference-type="ref" reference="fig:diagrama-sistema-sensores"} detalha o subsistema do dispositivo do microcontrolador descrito anteriormente. Nesta figura, o sistema do microcontrolador é dividido entre um processo representando um sensor que interage com os ambientes e transmite os dados coletados para um processo múltiplo representando o hardware do dispositivo microcontrolador e seu software/firmware correspondente, que transmite os dados através do canal de comunicação LoRa MQTT para o subsistema do Gateway.
 
 Finalmente, a Figura [3](#fig:diagrama-sistema-gateway){reference-type="ref" reference="fig:diagrama-sistema-gateway"} detalha o subsistema do Gateway, composto por:
