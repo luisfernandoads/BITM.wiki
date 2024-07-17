@@ -87,7 +87,7 @@ Vale ressaltar que esses números foram obtidos a partir de uma consulta no dia 
 Em seguida, é criado formas de filtrar um pouco mais os dados obtidos, a fim de facilitar a localização de artigos mais relevantes ao tema pesquisado. Para isso é utilizado critérios que adicionam os artigos encontrados a uma base de dados própria do pesquisador. No caso em questão, foi utilizado os seguintes critérios:
 
 -   Artigos publicados nos últimos 5 anos (2018 a 2024)
--   Estudos que comparam duas ou mais plataformas geoespaciais
+-   Estudos que comparam duas ou mais metodologias
 -   Avaliação de desempenho, vantagens ou desvantagens das plataformas
 -   Artigos publicados em inglês
 
