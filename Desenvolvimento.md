@@ -201,115 +201,57 @@ Finalmente, a Figura [3](#fig:diagrama-sistema-gateway){reference-type="ref" ref
 -   O processo múltiplo do Banco de Dados, que recebe os dados do processo múltiplo do Gateway e os armazena no SGBD do sistema. Além disso, ele interage, enviando esses dados para o processo múltiplo do sistema do Web Site, e também recebe e trata requisições enviadas pelos usuários e administradores do Web Site.
 -   O processo múltiplo do Web Site e ambiente de execução Node.JS, responsável por tratar as requisições dos usuários e administradores do sistema, lidar com os arquivos estáticos em disco e se comunicar com o banco de dados.
 
-::: {#tab:ativos}
-
-  ID     Nome                                         Descrição                                                                                                            Nível de Confiança
-
-  ------ -------------------------------------------- -------------------------------------------------------------------------------------------------------------------- --------------------
-
-  1      Dados armazenados no SGBD                    Dados armazenados no servidor de banco de dados                                                                      2, 8, 11
-
-  1.1    Dados dos sensores                           Leitura dos Sensores Armazenados no sistema                                                                          2, 8
-
-  2      Dados e informações do software do sistema   Login dos usuários e dados do sistema                                                                                1, 2, 9, 10, 11
-
-  2.1    Informações de Login                         Credenciais de login e sua senha                                                                                     1, 2, 9, 10, 11
-
-  2.2    Dados dos sensores                           Leitura dos Sensores Armazenados no sistema                                                                          1, 2
-
-  2.3    Código-Fonte do sistema                      Código-Fonte do sistema contendo informações críticas da funcionalidade do sistema                                   2, 7
-
-  3      Dados e Informações do Broker                Informações críticas armazenadas no Broker                                                                           2, 6, 9
-
-  3.1    Autenticação do Broker                       Senhas de autenticação do Broker                                                                                     2, 6, 9
-
-  3.2    Configurações do Broker                      Arquivo de configurações do Broker - Mosquitto                                                                       2, 6, 9
-
-  4      Dados e informações do sistema operacional   Informações e Arquivos do sistema operacional                                                                        2, 10
-
-  4.1    Autenticação do sistema operacional          Informações de login do sistema operacional                                                                          2, 10
-
-  4.2    Arquivos e Configurações                     Arquivos e configurações armazenados no sistema operacional                                                          2, 10
-
-  4.3    Controle do sistema operacional              Controle do funcionamento do sistema operacional                                                                     2, 10
-
-  5      Hardware do Gateway                          Ponto de acesso a invasão via hardware                                                                               3, 4, 5
-
-  5.1    Hardware Hacking                             Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking   3, 4, 5
-
-  6      Software do Firmware                         Dump do firmware                                                                                                     2, 3, 5
-
-  6.1    Dump do firmware                             Dump do firmware visando engenharia reversa e/ou modificação                                                         2, 3, 5
-
-  7      Hardware do Microcontrolador                 Ponto de acesso a invasão via hardware                                                                               3, 4, 5, 12
-
-  7.1    Hardware Hacking                             Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking   3, 4, 5, 12
-
-  7.2    Firmware Tampering                           Manipulação do Firmware armazenado na memória do microcontrolador                                                    3, 12
-
-  7.3    Spoofing nas portas de comunicação           Manipulação das portas de comunicação via spoofing                                                                   3, 12
-
-  8      Sensores                                     Manipulação dos sensores                                                                                             3, 4, 5, 12
-
-  8.1    Spoofing dos sensores                        Falsificação das leituras                                                                                            3, 4, 5, 12
-
-  8.2    Hardware Hacking                             Modificação dos sensores e/ou do seu firmware                                                                        3, 12
-
-  9      Comunicações                                 Sobrecarga e distorção de sinais                                                                                     2, 3
-
-  9.1    Disponibilidade de Comunicações              DDoS e Jamming do canal de comunicação LoRa                                                                          2, 3
-
-  10     Reputação do Sistema                         Depreciação da reputação da organização                                                                              2, 3, 4, 5
-
-  10.1   Vazamento de dados                           Roubo e apropriação de informações confidenciais                                                                     2, 3, 4, 5
-
-  10.2   Comprometer a integridade dos dados          Sequestro e/ou corrompimento dos dados                                                                               2, 3, 4, 5
-
-  10.3   Danos legais e a reputação do sistema        Vazamento de informações que comprometam a LGPD e a reputação da organização/sistema                                 2, 3, 4, 5
+| ID   | Nome                                         | Descrição                                                                                                        | Nível de Confiança      |
+|------|----------------------------------------------|------------------------------------------------------------------------------------------------------------------|-------------------------|
+| 1    | Dados armazenados no SGBD                    | Dados armazenados no servidor de banco de dados                                                                  | 2, 8, 11                |
+| 1.1  | Dados dos sensores                           | Leitura dos Sensores Armazenados no sistema                                                                      | 2, 8                    |
+| 2    | Dados e informações do software do sistema   | Login dos usuários e dados do sistema                                                                            | 1, 2, 9, 10, 11         |
+| 2.1  | Informações de Login                         | Credenciais de login e sua senha                                                                                 | 1, 2, 9, 10, 11         |
+| 2.2  | Dados dos sensores                           | Leitura dos Sensores Armazenados no sistema                                                                      | 1, 2                    |
+| 2.3  | Código-Fonte do sistema                      | Código-Fonte do sistema contendo informações críticas da funcionalidade do sistema                               | 2, 7                    |
+| 3    | Dados e Informações do Broker                | Informações críticas armazenadas no Broker                                                                       | 2, 6, 9                 |
+| 3.1  | Autenticação do Broker                       | Senhas de autenticação do Broker                                                                                 | 2, 6, 9                 |
+| 3.2  | Configurações do Broker                      | Arquivo de configurações do Broker - Mosquitto                                                                   | 2, 6, 9                 |
+| 4    | Dados e informações do sistema operacional   | Informações e Arquivos do sistema operacional                                                                    | 2, 10                   |
+| 4.1  | Autenticação do sistema operacional          | Informações de login do sistema operacional                                                                      | 2, 10                   |
+| 4.2  | Arquivos e Configurações                     | Arquivos e configurações armazenados no sistema operacional                                                      | 2, 10                   |
+| 4.3  | Controle do sistema operacional              | Controle do funcionamento do sistema operacional                                                                 | 2, 10                   |
+| 5    | Hardware do Gateway                          | Ponto de acesso a invasão via hardware                                                                           | 3, 4, 5                 |
+| 5.1  | Hardware Hacking                             | Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking | 3, 4, 5                 |
+| 6    | Software do Firmware                         | Dump do firmware                                                                                                 | 2, 3, 5                 |
+| 6.1  | Dump do firmware                             | Dump do firmware visando engenharia reversa e/ou modificação                                                     | 2, 3, 5                 |
+| 7    | Hardware do Microcontrolador                 | Ponto de acesso a invasão via hardware                                                                           | 3, 4, 5, 12             |
+| 7.1  | Hardware Hacking                             | Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking | 3, 4, 5, 12             |
+| 7.2  | Firmware Tampering                           | Manipulação do Firmware armazenado na memória do microcontrolador                                                | 3, 12                   |
+| 7.3  | Spoofing nas portas de comunicação           | Manipulação das portas de comunicação via spoofing                                                               | 3, 12                   |
+| 8    | Sensores                                     | Manipulação dos sensores                                                                                         | 3, 4, 5, 12             |
+| 8.1  | Spoofing dos sensores                        | Falsificação das leituras                                                                                        | 3, 4, 5, 12             |
+| 8.2  | Hardware Hacking                             | Modificação dos sensores e/ou do seu firmware                                                                    | 3, 12                   |
+| 9    | Comunicações                                 | Sobrecarga e distorção de sinais                                                                                 | 2, 3                    |
+| 9.1  | Disponibilidade de Comunicações              | DDoS e Jamming do canal de comunicação LoRa                                                                      | 2, 3                    |
+| 10   | Reputação do Sistema                         | Depreciação da reputação da organização                                                                          | 2, 3, 4, 5              |
+| 10.1 | Vazamento de dados                           | Roubo e apropriação de informações confidenciais                                                                 | 2, 3, 4, 5              |
+| 10.2 | Comprometer a integridade dos dados          | Sequestro e/ou corrompimento dos dados                                                                           | 2, 3, 4, 5              |
+| 10.3 | Danos legais e a reputação do sistema        | Vazamento de informações que comprometam a LGPD e a reputação da organização/sistema                           | 2, 3, 4, 5              |
 
 
 
-  : Ativos
 
-:::
+| **ID** | **Nome**                               | **Descrição**                                                                                          |
+|--------|----------------------------------------|--------------------------------------------------------------------------------------------------------|
+| 1      | Usuário do Sistema IoT                 | Usuário com credenciais válidas para acessar o sistema IoT                                           |
+| 2      | Administrador do Sistema de Software   | Usuário/Desenvolvedor com acesso ao sistema de software (SO, SGBD, Broker, firmware, ambiente de execução e sistema web) |
+| 3      | Administrador do Sistema de Hardware   | Usuário/Desenvolvedor com acesso ao sistema de hardware (gateway, microcontrolador, sensor)           |
+| 4      | Instalador do sistema                  | Responsável por instalar/testar o sistema                                                              |
+| 5      | Equipe de manutenção e suporte         | Responsáveis por executar manutenções e suporte ao usuário                                            |
+| 6      | Processo do Broker                     | Processo que executa o Broker MQTT Mosquitto                                                           |
+| 7      | Processo do Ambiente de Execução       | Processo que executa o Ambiente de Execução Node                                                      |
+| 8      | Processo do Banco de Dados             | Processo que executa o SGBD MySQL                                                                      |
+| 9      | Conta do Broker                        | Informações de autenticação do Mosquitto                                                               |
+| 10     | Conta do SO                            | Conta de usuário do Linux                                                                              |
+| 11     | Conta do SGBD                          | Conta de usuário do MySQL                                                                              |
+| 12     | Sistema Embarcado                      | Firmware executado no microcontrolador                                                                  |
 
-
-
-::: {#tab:Tabela 8: Níveis de Confiança}
-
-  **ID**   **Nome**                               **Descrição**
-
-  -------- -------------------------------------- --------------------------------------------------------------------------------------------------------------------------
-
-  1        Usuário do Sistema IoT                 Usuário com credenciais válidas para acessar o sistema IoT
-
-  2        Administrador do Sistema de Software   Usuário/Desenvolvedor com acesso ao sistema de software (SO, SGBD, Broker, firmware, ambiente de execução e sistema web)
-
-  3        Administrador do Sistema de Hardware   Usuário/Desenvolvedor com acesso ao sistema de hardware (gateway, microcontrolador, sensor)
-
-  4        Instalador do sistema                  Responsável por instalar/testar o sistema
-
-  5        Equipe de manutenção e suporte         Responsáveis por executar manutenções e suporte ao usuário
-
-  6        Processo do Broker                     Processo que executa o Broker MQTT Mosquitto
-
-  7        Processo do Ambiente de Execução       Processo que executa o Ambiente de Execução Node
-
-  8        Processo do Banco de Dados             Processo que executa o SGBD MySQL
-
-  9        Conta do Broker                        Informações de autenticação do Mosquitto
-
-  10       Conta do SO                            Conta de usuário do Linux
-
-  11       Conta do SGBD                          Conta de usuário do MySQL
-
-  12       Sistema Embarcado                      Firmware executado no microcontrolador
-
-
-
-  : Níveis de Confiança
-
-:::
 
 ![Diagrama de Fluxo de Dados do Sistema IOT, VIsão Geral](sistema.pdf){#fig:diagrama-sistema-iot width="1\\linewidth"}
 ![Diagrama de sistema de sensores](dispositivo.pdf){#fig:diagrama-sistema-sensores width="1\\linewidth"}
@@ -325,29 +267,15 @@ Após essa análise, foram identificados os componentes cujas necessidades de me
 
 Aplicando a metodologia STRIDE a lista de ativos foi obtida a seguinte Tabela [9](#tab:Lista de ameaças STRIDE){reference-type="ref" reference="tab:Lista de ameaças STRIDE"} lista de ameaças relacionando o tipo de ameaça com os pontos de entrada e controles de segurança para a sua mitigação.
 
-::: {#tab:Lista de ameaças STRIDE}
+| Tipo                    | Pontos de Entrada                                                                                                                                                                                                                                                                                   | Controle de Segurança |
+|-------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|-----------------------|
+| Spoofing                | Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Sensores, Comunicações                                                                                                                                                                                  | Autenticação          |
+| Tampering               | Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Hardware do Gateway, Software do Firmware, Hardware do Microcontrolador, Sensores, Comunicações, Reputação do Sistema                                                                                | Integridade           |
+| Repudiation             | Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Hardware do Gateway, Software do Firmware, Hardware do Microcontrolador, Sensores, Comunicações, Reputação do Sistema                                                                                  | Não Repúdio           |
+| Information disclosure  | Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Hardware do Gateway, Software do Firmware, Hardware do Microcontrolador, Sensores, Comunicações, Reputação do Sistema                                                                                | Confidencialidade     |
+| Denial of service       | Comunicações                                                                                                                                                                                                                                                                                       | Disponibilidade       |
+| Elevation of privilege  | Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Comunicações                                                                                                                                                                                                  | Autorização           |
 
-  Tipo                     Pontos de Entrada                                                                                                                                                                                                                                                         Controle de Segurança
-
-  ------------------------ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -----------------------
-
-  Spoofing                 Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Sensores, Comunicações                                                                                                  Autenticação
-
-  Tampering                Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Hardware do Gateway, Software do Firmware, Hardware do Microcontrolador, Sensores, Comunicações, Reputação do Sistema   Integridade
-
-  Repudiation              Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Hardware do Gateway, Software do Firmware, Hardware do Microcontrolador, Sensores, Comunicações, Reputação do Sistema   Não Repúdio
-
-  Information disclosure   Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Hardware do Gateway, Software do Firmware, Hardware do Microcontrolador, Sensores, Comunicações, Reputação do Sistema   Confidencialidade
-
-  Denial of service        Comunicações                                                                                                                                                                                                                                                              Disponibilidade
-
-  Elevation of privilege   Dados armazenados no SGBD, Dados e informações do software do sistema, Dados e Informações do Broker, Dados e informações do sistema operacional, Comunicações                                                                                                            Autorização
-
-
-
-  : Lista de ameaças STRIDE
-
-:::
 
 ### Análise e classificação de ameaças com DREAD
 
@@ -355,43 +283,22 @@ Finalmente, chegou-se a uma lista de ativos que devem ser protegidos. Utilizando
 
 A partir das ameaças identificadas foi utilizada a metodologia DREAD para analisar os seu impacto e classificar o seu risco gerando a seguinte Tabela [10](#tab:Análise e classificação de ameaças DREAD){reference-type="ref" reference="tab:Análise e classificação de ameaças DREAD"}.
 
-::: {#tab:Análise e classificação de ameaças DREAD}
+| Ameaça aos recursos                               | D   | R   | E   | A   | D   | Total |
+|----------------------------------------------------|-----|-----|-----|-----|-----|-------|
+| Reputação do Sistema                              | 5   | 10  | 10  | 10  | 10  | 45    |
+| Comunicações                                      | 7   | 10  | 10  | 8   | 10  | 45    |
+| Dados dos sensores                                | 8   | 10  | 10  | 10  | 4   | 42    |
+| Hardware dos Sensores                             | 6   | 10  | 10  | 4   | 10  | 40    |
+| Dados e informações do sistema operacional        | 10  | 2   | 3   | 10  | 2   | 27    |
+| Dados e informações do software do sistema web    | 8   | 3   | 3   | 10  | 2   | 26    |
+| Código-Fonte do sistema                           | 10  | 3   | 3   | 8   | 2   | 26    |
+| Informações de Login do software do sistema web   | 1   | 8   | 9   | 6   | 1   | 25    |
+| Dados armazenados no SGBD                         | 7   | 3   | 3   | 8   | 2   | 23    |
+| Software do Firmware                              | 9   | 1   | 1   | 10  | 1   | 22    |
+| Dados e Informações do Broker                     | 2   | 2   | 3   | 10  | 2   | 19    |
+| Hardware do Gateway                               | 8   | 2   | 1   | 2   | 1   | 14    |
+| Hardware do Microcontrolador                      | 8   | 2   | 1   | 2   | 1   | 14    |
 
-  Ameaça aos recursos                               D    R    E    A    D    Total   
-
-  ------------------------------------------------- ---- ---- ---- ---- ---- ------- --
-
-  Reputação do Sistema                              5    10   10   10   10   45      
-
-  Comunicações                                      7    10   10   8    10   45      
-
-  Dados dos sensores                                8    10   10   10   4    42      
-
-  Hardware dos Sensores                             6    10   10   4    10   40      
-
-  Dados e informações do sistema operacional        10   2    3    10   2    27      
-
-  Dados e informações do software do sistema web    8    3    3    10   2    26      
-
-  Código-Fonte do sistema                           10   3    3    8    2    26      
-
-  Informações de Login do software do sistema web   1    8    9    6    1    25      
-
-  Dados armazenados no SGBD                         7    3    3    8    2    23      
-
-  Software do Firmware                              9    1    1    10   1    22      
-
-  Dados e Informações do Broker                     2    2    3    10   2    19      
-
-  Hardware do Gateway                               8    2    1    2    1    14      
-
-  Hardware do Microcontrolador                      8    2    1    2    1    14      
-
-
-
-  : Análise e classificação de ameaças DREAD
-
-:::
 
 ### Contramedidas e Mitigação
 
@@ -405,40 +312,19 @@ Ameaças totalmente mitigadas são aquelas para as quais foram implementadas con
 
 Esses critérios podem ser utilizados para definir um perfil de ameaça.
 
-::: {#tab:Contramedidas e Mitigação}
+| Vulnerabilidade                                | Ameaças                                           | Técnicas de Mitigação                      |
+|-------------------------------------------------|---------------------------------------------------|--------------------------------------------|
+| Reputação do Sistema                            | Negação de serviço, Repúdio                       | Trilhas de auditoria, Qualidade do serviço |
+| Comunicações                                   | Negação de serviço                                | Filtragem, Limitação, Qualidade do serviço |
+| Dados dos sensores                             | Spoofing dos sensores, Adulteração de dados       | Autenticação apropriada, Hashes, MACs      |
+| Hardware dos Sensores                          | Hardware Hacking                                  | Proteja fisicamente o hardware             |
+| Dados e informações do sistema operacional     | Adulteração de dados, Divulgação de informação    | Hashes, Criptografia                      |
+| Dados e informações do software do sistema web | Adulteração de dados, Divulgação de informação    | Assinaturas digitais, Proteja segredos    |
+| Código-Fonte do sistema                        | Adulteração de dados, Divulgação de informação    | Assinaturas digitais, Criptografia         |
+| Informações de Login do software do sistema web| Falsificação de identidade                        | Autenticação apropriada                    |
+| Dados armazenados no SGBD                      | Adulteração de dados, Divulgação de informação    | Autorização apropriada, Criptografia       |
+| Software do Firmware                           | Adulteração de dados                              | Assinaturas digitais                       |
+| Dados e Informações do Broker                  | Adulteração de dados, Divulgação de informação    | Hashes, Criptografia                       |
+| Hardware do Gateway                            | Hardware Hacking                                  | Proteja fisicamente o hardware             |
+| Hardware do Microcontrolador                   | Hardware Hacking                                  | Proteja fisicamente o hardware             |
 
-  **Vulnerabilidade**                               **Ameaças**                                      **Técnicas de Mitigação**
-
-  ------------------------------------------------- ------------------------------------------------ --------------------------------------------
-
-  Reputação do Sistema                              Negação de serviço, Repúdio                      Trilhas de auditoria, Qualidade do serviço
-
-  Comunicações                                      Negação de serviço                               Filtragem, Limitação, Qualidade do serviço
-
-  Dados dos sensores                                Spoofing dos sensores, Adulteração de dados      Autenticação apropriada, Hashes, MACs
-
-  Hardware dos Sensores                             Hardware Hacking                                 Proteja fisicamente o hardware
-
-  Dados e informações do sistema operacional        Adulteração de dados, Divulgação de informação   Hashes, Criptografia
-
-  Dados e informações do software do sistema web    Adulteração de dados, Divulgação de informação   Assinaturas digitais, Proteja segredos
-
-  Código-Fonte do sistema                           Adulteração de dados, Divulgação de informação   Assinaturas digitais, Criptografia
-
-  Informações de Login do software do sistema web   Falsificação de identidade                       Autenticação apropriada
-
-  Dados armazenados no SGBD                         Adulteração de dados, Divulgação de informação   Autorização apropriada, Criptografia
-
-  Software do Firmware                              Adulteração de dados                             Assinaturas digitais
-
-  Dados e Informações do Broker                     Adulteração de dados, Divulgação de informação   Hashes, Criptografia
-
-  Hardware do Gateway                               Hardware Hacking                                 Proteja fisicamente o hardware
-
-  Hardware do Microcontrolador                      Hardware Hacking                                 Proteja fisicamente o hardware
-
-
-
-  : Contramedidas e Mitigação
-
-:::
