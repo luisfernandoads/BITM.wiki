@@ -193,6 +193,8 @@ Os DFDs mostram o fluxo lógico dos dados pelo aplicativo, identificando compone
 
 O sistema foi representado a partir de três diagramas de fluxo de dados. A Figura [1](#fig:diagrama-sistema-iot){reference-type="ref" reference="fig:diagrama-sistema-iot"} apresenta uma visão geral do sistema IoT proposto, contendo o subsistema do dispositivo do microcontrolador que recebe dados do ambiente e os envia através do canal de comunicação LoRa MQTT para o subsistema representando o Gateway, que interage com os usuários e administradores do sistema.
 
+![ddd](https://raw.githubusercontent.com/luisfernandoads/BITM/main/dfd/sistema.svg)
+
 A Figura [2](#fig:diagrama-sistema-sensores){reference-type="ref" reference="fig:diagrama-sistema-sensores"} detalha o subsistema do dispositivo do microcontrolador descrito anteriormente. Nesta figura, o sistema do microcontrolador é dividido entre um processo representando um sensor que interage com os ambientes e transmite os dados coletados para um processo múltiplo representando o hardware do dispositivo microcontrolador e seu software/firmware correspondente, que transmite os dados através do canal de comunicação LoRa MQTT para o subsistema do Gateway.
 
 Finalmente, a Figura [3](#fig:diagrama-sistema-gateway){reference-type="ref" reference="fig:diagrama-sistema-gateway"} detalha o subsistema do Gateway, composto por:
@@ -201,11 +203,9 @@ Finalmente, a Figura [3](#fig:diagrama-sistema-gateway){reference-type="ref" ref
 -   O processo múltiplo do Banco de Dados, que recebe os dados do processo múltiplo do Gateway e os armazena no SGBD do sistema. Além disso, ele interage, enviando esses dados para o processo múltiplo do sistema do Web Site, e também recebe e trata requisições enviadas pelos usuários e administradores do Web Site.
 -   O processo múltiplo do Web Site e ambiente de execução Node.JS, responsável por tratar as requisições dos usuários e administradores do sistema, lidar com os arquivos estáticos em disco e se comunicar com o banco de dados.
 
-
-
-![Diagrama de Fluxo de Dados do Sistema IOT, VIsão Geral](sistema.pdf){#fig:diagrama-sistema-iot width="1\\linewidth"}
-![Diagrama de sistema de sensores](dispositivo.pdf){#fig:diagrama-sistema-sensores width="1\\linewidth"}
-![Diagrama de sistema de Gateway](gateway.pdf){#fig:diagrama-sistema-gateway width="1\\linewidth"}
+![Diagrama de Fluxo de Dados do Sistema IOT, VIsão Geral](https://raw.githubusercontent.com/luisfernandoads/BITM/main/dfd/sistema.svg)
+![Diagrama de sistema de sensores](https://raw.githubusercontent.com/luisfernandoads/BITM/main/dfd/dispositivo.svg)
+![Diagrama de sistema de Gateway](https://raw.githubusercontent.com/luisfernandoads/BITM/main/dfd/gateway.svg)
 
 ### Identificação de ameaças com STRIDE
 
