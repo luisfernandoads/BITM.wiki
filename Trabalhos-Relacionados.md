@@ -33,3 +33,5 @@ Com base nessa revisão, fica evidente que a escolha da metodologia de *Threat M
 ## Tendências Recentes e Pesquisas Futuras
 
 Pesquisas recentes têm explorado a aplicação de inteligência artificial e aprendizado de máquina na modelagem de ameaças. Amarasinghe et al. propõem um framework que utiliza técnicas de aprendizado de máquina para prever e identificar ameaças emergentes, mostrando promissoras melhorias na detecção e mitigação de riscos.
+
+[Próximo tópico](https://github.com/luisfernandoads/BITM/wiki/Considera%C3%A7%C3%B5es-Finais)
