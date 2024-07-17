@@ -12,7 +12,7 @@ A revisão será estruturada em três capítulos principais. No primeiro capítu
 
 # Etapas do processo de revisão sistemática
 
-Neste capítulo será abordado as etapas e processos utilizados na revisão sistemática a fim de encontrar, discutir e responder possíveis problemas que podem ser levados em consideração antes de escolher uma plataforma para o desenvolvimento de uma aplicação de geolocalização, bem como seus resultados ao longo do seu desenvolvimento.
+Neste capítulo será abordado as etapas e processos utilizados na revisão sistemática a fim de encontrar, discutir e responder possíveis problemas que podem ser levados em consideração antes de escolher um dos diversos métodos que podem ser escolhidos, bem como seus resultados ao longo do seu desenvolvimento.
 
 ## Identificação de Termos e Sinônimos
 
