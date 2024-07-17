@@ -2,3 +2,5 @@
 #### [Fundamentação Teórica](https://github.com/luisfernandoads/BITM/wiki/Fundamentação-Teórica)
 #### [Desenvolvimento](https://github.com/luisfernandoads/BITM/wiki/Desenvolvimento)
 #### [BITM](https://github.com/luisfernandoads/BITM/wiki/BITM)
+#### [Trabalhos Relacionados](https://github.com/luisfernandoads/BITM/wiki/Trabalhos-Relacionados)
+#### [Considerações Finais](https://github.com/luisfernandoads/BITM/wiki/Considera%C3%A7%C3%B5es-Finais)
