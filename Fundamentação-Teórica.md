@@ -2,11 +2,9 @@
 
 ## Definição de Threat Modeling
 
-*Threat Modeling* é uma prática estruturada de identificar e avaliar possíveis ameaças à segurança de um sistema, com o objetivo de determinar as medidas necessárias para mitigar essas ameaças. Essa técnica envolve a criação de modelos que representam as possíveis formas de ataque e a análise das vulnerabilidades existentes no sistema. *Threat Modeling* pode ser aplicado em várias etapas do ciclo de vida do desenvolvimento de software, desde a concepção até a manutenção.
+*Threat Modeling* é uma prática estruturada de identificar e avaliar possíveis ameaças à segurança de um sistema, com o objetivo de determinar as medidas necessárias para mitigar essas ameaças. Essa técnica envolve a criação de modelos que representam as possíveis formas de ataque e a análise das vulnerabilidades existentes no sistema. *Threat Modeling* pode ser aplicado em várias etapas do ciclo de vida do desenvolvimento de software, desde a concepção até a manutenção
 
-O conceito de *Threat Modeling* surgiu com a crescente necessidade de proteção contra ataques cibernéticos e falhas de segurança em sistemas de software. Nos anos 1990, as primeiras metodologias de modelagem de ameaças começaram a ser desenvolvidas, com foco em identificar pontos fracos em sistemas operacionais e redes. Com o avanço da tecnologia e a proliferação de aplicações web e móveis, a modelagem de ameaças evoluiu para incluir um escopo mais amplo de possíveis vetores de ataque.
-
-Empresas líderes em tecnologia, como Microsoft, contribuíram significativamente para a popularização e o desenvolvimento de metodologias estruturadas, como o STRIDE.
+O conceito de *Threat Modeling* surgiu com a crescente necessidade de proteção contra ataques cibernéticos e falhas de segurança em sistemas de software. Nos anos 1990, as primeiras metodologias de modelagem de ameaças começaram a ser desenvolvidas, com foco em identificar pontos fracos em sistemas operacionais e redes. Com o avanço da tecnologia e a proliferação de aplicações web e móveis, a modelagem de ameaças evoluiu para incluir um escopo mais amplo de possíveis vetores de ataque. Empresas líderes em tecnologia, como Microsoft, contribuíram significativamente para a popularização e o desenvolvimento de metodologias estruturadas, como o STRIDE.
 
 ## Metodologias Comuns
 
