@@ -31,3 +31,5 @@ A metodologia PASTA (*Process for Attack Simulation and Threat Analysis*) é um 
 Focada especificamente na privacidade, a metodologia LINDDUN identifica ameaças relacionadas à confidencialidade, integridade e disponibilidade dos dados. As ameaças são categorizadas em: *Linkability*, *Identifiability*, *Non-repudiation*, *Detectability*, *Disclosure of information*, *Unawareness*, e *Non-compliance*.
 
 Estas metodologias fornecem uma base estruturada para a análise de ameaças, permitindo que os desenvolvedores e profissionais de segurança adotem uma abordagem proativa na proteção de sistemas de software.
+
+[Próximo tópico](https://github.com/luisfernandoads/BITM/wiki/Desenvolvimento)
