@@ -9,3 +9,5 @@ As perspectivas de pesquisa apontam para áreas promissoras, como a integração
 É evidente que a modelagem de ameaças continuará a evoluir, impulsionada pelas novas tecnologias e pelos desafios emergentes em segurança cibernética. A colaboração entre academia, indústria e comunidade de segurança será crucial para o desenvolvimento de metodologias e ferramentas inovadoras que possam enfrentar essas ameaças de maneira eficaz.
 
 Em conclusão, a modelagem de ameaças é uma disciplina vital que deve ser integrada em todas as fases do ciclo de vida do desenvolvimento de software. A adoção de práticas de *Threat Modeling* não só melhora a segurança dos sistemas, mas também contribui para a criação de um ambiente de desenvolvimento mais consciente e resiliente. A pesquisa contínua e a inovação nessa área garantirão que as metodologias e ferramentas evoluam para atender às necessidades de segurança dos sistemas do futuro.
+
+[Extra - Revisão Sistemática](https://github.com/luisfernandoads/BITM/wiki/Revis%C3%A3o-Sistem%C3%A1tica)
