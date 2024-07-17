@@ -13,4 +13,4 @@ Este artigo tem como objetivo explorar os principais conceitos e metodologias de
 
 Por meio desta investigação, espera-se proporcionar uma compreensão aprofundada do *Threat Modeling* e destacar sua relevância para a disciplina de modelagem de software.
 
-[Próximo tópico](https://github.com/luisfernandoads/BITM/wiki)
+[Próximo tópico](https://github.com/luisfernandoads/BITM/wiki/Fundamenta%C3%A7%C3%A3o-Te%C3%B3rica)
