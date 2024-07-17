@@ -278,3 +278,5 @@ Esses critérios podem ser utilizados para definir um perfil de ameaça.
 | Hardware do Gateway                            | Hardware Hacking                                  | Proteja fisicamente o hardware             |
 | Hardware do Microcontrolador                   | Hardware Hacking                                  | Proteja fisicamente o hardware             |
 
+
+[Próximo tópico](https://github.com/luisfernandoads/BITM/wiki/Trabalhos-Relacionados)
