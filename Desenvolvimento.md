@@ -201,40 +201,6 @@ Finalmente, a Figura [3](#fig:diagrama-sistema-gateway){reference-type="ref" ref
 -   O processo múltiplo do Banco de Dados, que recebe os dados do processo múltiplo do Gateway e os armazena no SGBD do sistema. Além disso, ele interage, enviando esses dados para o processo múltiplo do sistema do Web Site, e também recebe e trata requisições enviadas pelos usuários e administradores do Web Site.
 -   O processo múltiplo do Web Site e ambiente de execução Node.JS, responsável por tratar as requisições dos usuários e administradores do sistema, lidar com os arquivos estáticos em disco e se comunicar com o banco de dados.
 
-| ID   | Nome                                         | Descrição                                                                                                        | Nível de Confiança      |
-|------|----------------------------------------------|------------------------------------------------------------------------------------------------------------------|-------------------------|
-| 1    | Dados armazenados no SGBD                    | Dados armazenados no servidor de banco de dados                                                                  | 2, 8, 11                |
-| 1.1  | Dados dos sensores                           | Leitura dos Sensores Armazenados no sistema                                                                      | 2, 8                    |
-| 2    | Dados e informações do software do sistema   | Login dos usuários e dados do sistema                                                                            | 1, 2, 9, 10, 11         |
-| 2.1  | Informações de Login                         | Credenciais de login e sua senha                                                                                 | 1, 2, 9, 10, 11         |
-| 2.2  | Dados dos sensores                           | Leitura dos Sensores Armazenados no sistema                                                                      | 1, 2                    |
-| 2.3  | Código-Fonte do sistema                      | Código-Fonte do sistema contendo informações críticas da funcionalidade do sistema                               | 2, 7                    |
-| 3    | Dados e Informações do Broker                | Informações críticas armazenadas no Broker                                                                       | 2, 6, 9                 |
-| 3.1  | Autenticação do Broker                       | Senhas de autenticação do Broker                                                                                 | 2, 6, 9                 |
-| 3.2  | Configurações do Broker                      | Arquivo de configurações do Broker - Mosquitto                                                                   | 2, 6, 9                 |
-| 4    | Dados e informações do sistema operacional   | Informações e Arquivos do sistema operacional                                                                    | 2, 10                   |
-| 4.1  | Autenticação do sistema operacional          | Informações de login do sistema operacional                                                                      | 2, 10                   |
-| 4.2  | Arquivos e Configurações                     | Arquivos e configurações armazenados no sistema operacional                                                      | 2, 10                   |
-| 4.3  | Controle do sistema operacional              | Controle do funcionamento do sistema operacional                                                                 | 2, 10                   |
-| 5    | Hardware do Gateway                          | Ponto de acesso a invasão via hardware                                                                           | 3, 4, 5                 |
-| 5.1  | Hardware Hacking                             | Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking | 3, 4, 5                 |
-| 6    | Software do Firmware                         | Dump do firmware                                                                                                 | 2, 3, 5                 |
-| 6.1  | Dump do firmware                             | Dump do firmware visando engenharia reversa e/ou modificação                                                     | 2, 3, 5                 |
-| 7    | Hardware do Microcontrolador                 | Ponto de acesso a invasão via hardware                                                                           | 3, 4, 5, 12             |
-| 7.1  | Hardware Hacking                             | Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking | 3, 4, 5, 12             |
-| 7.2  | Firmware Tampering                           | Manipulação do Firmware armazenado na memória do microcontrolador                                                | 3, 12                   |
-| 7.3  | Spoofing nas portas de comunicação           | Manipulação das portas de comunicação via spoofing                                                               | 3, 12                   |
-| 8    | Sensores                                     | Manipulação dos sensores                                                                                         | 3, 4, 5, 12             |
-| 8.1  | Spoofing dos sensores                        | Falsificação das leituras                                                                                        | 3, 4, 5, 12             |
-| 8.2  | Hardware Hacking                             | Modificação dos sensores e/ou do seu firmware                                                                    | 3, 12                   |
-| 9    | Comunicações                                 | Sobrecarga e distorção de sinais                                                                                 | 2, 3                    |
-| 9.1  | Disponibilidade de Comunicações              | DDoS e Jamming do canal de comunicação LoRa                                                                      | 2, 3                    |
-| 10   | Reputação do Sistema                         | Depreciação da reputação da organização                                                                          | 2, 3, 4, 5              |
-| 10.1 | Vazamento de dados                           | Roubo e apropriação de informações confidenciais                                                                 | 2, 3, 4, 5              |
-| 10.2 | Comprometer a integridade dos dados          | Sequestro e/ou corrompimento dos dados                                                                           | 2, 3, 4, 5              |
-| 10.3 | Danos legais e a reputação do sistema        | Vazamento de informações que comprometam a LGPD e a reputação da organização/sistema                           | 2, 3, 4, 5              |
-
-
 
 
 | **ID** | **Nome**                               | **Descrição**                                                                                          |
