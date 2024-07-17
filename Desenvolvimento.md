@@ -60,23 +60,12 @@ O sistema é composto por diversos componentes de hardware e software, cada um d
 
 Os dispositivos são responsáveis por coletar dados ambientais e processá-los antes de transmiti-los para o gateway. A Tabela [1](#tab:Tabela 1: Componentes dos Dispositivos){reference-type="ref" reference="tab:Tabela 1: Componentes dos Dispositivos"} detalha os componentes e suas funcionalidades.
 
-::: {#tab:Tabela 1: Componentes dos Dispositivos}
+| ID | Recurso                       | Componente              | Funcionalidade                                                                                                                                                                      |
+|----|-------------------------------|-------------------------|--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1  | Sensor                        | DHT-22                  | Responsável por medir a temperatura e umidade do ar.                                                                                                                                |
+| 2  | Microcontrolador              | ESP32 LoRa v3 heltec    | Processa os dados do sensor e envia as leituras para o gateway através do protocolo LoRa.                                                                                          |
+| 3  | Software do Microcontrolador  | Plataforma Arduino      | Firmware responsável pela leitura dos dados do sensor e o envio através dos protocolos LoRa / MQTT para o gateway.                                                                 |
 
-  ID   Recurso                        Componente             Funcionalidade
-
-  ---- ------------------------------ ---------------------- --------------------------------------------------------------------------------------------------------------------
-
-  1    Sensor                         DHT-22                 Responsável por medir a temperatura e umidade do ar.
-
-  2    Microcontrolador               ESP32 LoRa v3 heltec   Processa os dados do sensor e envia as leituras para o gateway através do protocolo LoRa.
-
-  3    Software do Microcontrolador   Plataforma Arduino     Firmware responsável pela leitura dos dados do sensor e o envio através dos protocolos LoRa / MQTT para o gateway.
-
-
-
-  : Componentes dos Dispositivos
-
-:::
 
 #### 2. Comunicação
 
