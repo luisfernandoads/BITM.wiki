@@ -203,22 +203,6 @@ Finalmente, a Figura [3](#fig:diagrama-sistema-gateway){reference-type="ref" ref
 
 
 
-| **ID** | **Nome**                               | **Descrição**                                                                                          |
-|--------|----------------------------------------|--------------------------------------------------------------------------------------------------------|
-| 1      | Usuário do Sistema IoT                 | Usuário com credenciais válidas para acessar o sistema IoT                                           |
-| 2      | Administrador do Sistema de Software   | Usuário/Desenvolvedor com acesso ao sistema de software (SO, SGBD, Broker, firmware, ambiente de execução e sistema web) |
-| 3      | Administrador do Sistema de Hardware   | Usuário/Desenvolvedor com acesso ao sistema de hardware (gateway, microcontrolador, sensor)           |
-| 4      | Instalador do sistema                  | Responsável por instalar/testar o sistema                                                              |
-| 5      | Equipe de manutenção e suporte         | Responsáveis por executar manutenções e suporte ao usuário                                            |
-| 6      | Processo do Broker                     | Processo que executa o Broker MQTT Mosquitto                                                           |
-| 7      | Processo do Ambiente de Execução       | Processo que executa o Ambiente de Execução Node                                                      |
-| 8      | Processo do Banco de Dados             | Processo que executa o SGBD MySQL                                                                      |
-| 9      | Conta do Broker                        | Informações de autenticação do Mosquitto                                                               |
-| 10     | Conta do SO                            | Conta de usuário do Linux                                                                              |
-| 11     | Conta do SGBD                          | Conta de usuário do MySQL                                                                              |
-| 12     | Sistema Embarcado                      | Firmware executado no microcontrolador                                                                  |
-
-
 ![Diagrama de Fluxo de Dados do Sistema IOT, VIsão Geral](sistema.pdf){#fig:diagrama-sistema-iot width="1\\linewidth"}
 ![Diagrama de sistema de sensores](dispositivo.pdf){#fig:diagrama-sistema-sensores width="1\\linewidth"}
 ![Diagrama de sistema de Gateway](gateway.pdf){#fig:diagrama-sistema-gateway width="1\\linewidth"}
