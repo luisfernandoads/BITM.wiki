@@ -71,143 +71,119 @@ Os dispositivos são responsáveis por coletar dados ambientais e processá-los 
 
 A comunicação no sistema é feita de forma sem fio entre os dispositivos e o gateway. A Tabela [2](#tab:Tabela 2:Componentes de Comunicação ){reference-type="ref" reference="tab:Tabela 2:Componentes de Comunicação "} descreve o protocolo utilizado e sua funcionalidade.
 
-::: {#tab:Tabela 2:Componentes de Comunicação }
+| ID | Recurso                   | Componente   | Funcionalidade                                                                                     |
+|----|---------------------------|--------------|----------------------------------------------------------------------------------------------------|
+| 1  | Protocolo de Comunicação  | LoRa         | Responsável pela transmissão de dados sem fio entre dispositivo e gateway.                          |
 
-  ID   Recurso                    Componente   Funcionalidade
-
-  ---- -------------------------- ------------ ----------------------------------------------------------------------------
-
-  1    Protocolo de Comunicação   LoRa         Responsável pela transmissão de dados sem fio entre dispositivo e gateway.
-
-
-
-  : Componentes de Comunicação
-
-:::
 
 #### 3. Gateway
 
 O gateway recebe, processa e armazena os dados enviados pelos dispositivos. Ele também gerencia a comunicação com o sistema central. A Tabela [3](#tab:Tabela 3: Componentes do Gateway){reference-type="ref" reference="tab:Tabela 3: Componentes do Gateway"} lista os componentes do gateway e suas funções.
 
-::: {#tab:Tabela 3: Componentes do Gateway}
+| ID | Recurso                          | Componente                              | Funcionalidade                                                                                                      |
+|----|----------------------------------|-----------------------------------------|----------------------------------------------------------------------------------------------------------------------|
+| 1  | Hardware do Gateway               | Raspberry Pi 4 / Robocore LoRaWan        | Processamento dos dados obtidos pelo Gateway através da conexão LoRa.                                                |
+| 2  | Sistema Operacional do Gateway    | Raspberry Pi OS                         | Sistema operacional baseado em Linux responsável por gerenciar o hardware e software.                                |
+| 3  | Broker MQTT                      | Mosquitto                               | Gerencia os tópicos MQTT do sistema.                                                                                 |
+| 4  | Ambiente de Execução              | Node.js                                 | Atua como interpretador da linguagem JavaScript.                                                                     |
+| 5  | Software do Sistema do Gateway    | Aplicativo Node.js / Cliente MQTT.js    | Responsável pela comunicação entre o broker e o cliente MQTT, persistência dos dados no servidor MySQL e interface web com o cliente e o sistema de autenticação.                |
+| 6  | Servidor Banco de Dados           | MySQL                                   | Sistema Gerenciador de Banco de Dados responsável por persistir as leituras enviadas pelo sensor e outros dados da aplicação.                                                     |
 
-  **ID**   **Recurso**                      **Componente**                         **Funcionalidade**
-
-  -------- -------------------------------- -------------------------------------- -------------------------------------------------------------------------------------------------------------------------------------------------------------------
-
-  1        Hardware do Gateway              Raspberry Pi 4 / Robocore LoRaWan      Processamento dos dados obtidos pelo Gateway através da conexão LoRa.
-
-  2        Sistema Operacional do Gateway   Raspberry Pi OS                        Sistema operacional baseado em Linux responsável por gerenciar o hardware e software.
-
-  3        Broker MQTT                      Mosquitto                              Gerencia os tópicos MQTT do sistema.
-
-  4        Ambiente de Execução             Node.js                                Atua como interpretador da linguagem JavaScript.
-
-  5        Software do Sistema do Gateway   Aplicativo Node.js / Cliente MQTT.js   Responsável pela comunicação entre o broker e o cliente MQTT, persistência dos dados no servidor MySQL e interface web com o cliente e o sistema de autenticação.
-
-  6        Servidor Banco de Dados          MySQL                                  Sistema Gerenciador de Banco de Dados responsável por persistir as leituras enviadas pelo sensor e outros dados da aplicação.
-
-
-
-  : Descrição dos Recursos e Componentes do Sistema
-
-:::
 
 ### Dependências Externas
 
 Para o correto funcionamento do sistema, várias dependências externas precisam ser gerenciadas. A Tabela [4](#tab:Tabela 4: Dependências Externas){reference-type="ref" reference="tab:Tabela 4: Dependências Externas"} enumera essas dependências e os pontos de atenção associados a cada recurso.
 
-::: {#tab:Tabela 4: Dependências Externas}
+| ID | Recurso                         | Dependência                                                                                         |
+|----|---------------------------------|-----------------------------------------------------------------------------------------------------|
+| 1  | Sensor                          | Manipulação das Leituras                                                                             |
+| 2  | Dispositivo Microcontrolador    | Portas/Interface de comunicação                                                                      |
+| 3  | Software do Microcontrolador    | Spoofing de comunicação                                                                              |
+| 4  | Protocolo de Comunicação        | Criptografia, DDoS, Jamming e Man in the Middle                                                      |
+| 5  | Hardware do Gateway             | Portas/Interface de comunicação                                                                      |
+| 6  | Sistema Operacional do Gateway  | Autenticação / Acesso ao Sistema                                                                     |
+| 7  | Broker MQTT                     | Autenticação e autorização/Criptografia/Injeção de mensagens                                         |
+| 8  | Ambiente de Execução            | Falta de atualização e patches                                                                       |
+| 9  | Software do Sistema do Gateway  | Interface Web / Login                                                                                |
+| 10 | Servidor Banco de Dados         | SQL Injection                                                                                        |
 
-  ID   Recurso                          Dependência
-
-  ---- -------------------------------- --------------------------------------------------------------
-
-  1    Sensor                           Manipulação das Leituras
-
-  2    Dispositivo Microcontrolador     Portas/Interface de comunicação
-
-  3    Software do Microcontrolador     Spoofing de comunicação
-
-  4    Protocolo de Comunicação         Criptografia, DDoS, Jamming e Man in the Middle
-
-  5    Hardware do Gateway              Portas/Interface de comunicação
-
-  6    Sistema Operacional do Gateway   Autenticação / Acesso ao Sistema
-
-  7    Broker MQTT                      Autenticação e autorização/Criptografia/Injeção de mensagens
-
-  8    Ambiente de Execução             Falta de atualização e patches
-
-  9    Software do Sistema do Gateway   Interface Web / Login
-
-  10   Servidor Banco de Dados          SQL Injection
-
-
-
-  : Dependências Externas
-
-:::
 
 ### Pontos de Entrada e Saída
 
 Os pontos de entrada e saída do sistema são vulnerabilidades potenciais que precisam ser monitoradas para garantir a segurança do sistema. As Tabelas [5](#tab:Tabela 5: Pontos de Entrada){reference-type="ref" reference="tab:Tabela 5: Pontos de Entrada"} e [6](#tab:Tabela 6: Pontos de Saída){reference-type="ref" reference="tab:Tabela 6: Pontos de Saída"} detalham esses pontos para cada recurso.
 
+| ID | Recurso                          | Ponto de Entrada                      | Nível de Confiança |
+|----|----------------------------------|---------------------------------------|--------------------|
+| 1  | Sensor                           | Manipulação das Leituras              | 3, 4, 5, 12        |
+| 2  | Dispositivo Microcontrolador     | Portas/Interface de comunicação       | 3, 4, 5, 12        |
+| 3  | Software do Microcontrolador     | Spoofing de comunicação               | 2, 3, 5            |
+| 4  | Protocolo de Comunicação         | Criptografia, DDoS, Jamming e Man in the Middle | 2, 3       |
+| 5  | Hardware do Gateway              | Portas/Interface de comunicação       | 3, 4, 5            |
+| 6  | Sistema Operacional do Gateway   | Autenticação / Acesso ao Sistema      | 2, 10              |
+| 7  | Broker MQTT                      | Autenticação e autorização / criptografia / injeção de mensagens | 2, 6, 9    |
+| 8  | Ambiente de Execução             | Falta de atualização e patches       | 1, 2, 7            |
+| 9  | Software do Sistema do Gateway   | Interface Web / Login                 | 1, 2               |
+| 10 | Servidor Banco de Dados          | SQL Injection                         | 1, 2, 8, 11        |
 
 
-::: {#tab:Tabela 5: Pontos de Entrada}
+| ID | Recurso                          | Ponto de Saída                        |
+|----|----------------------------------|---------------------------------------|
+| 1  | Software do Sistema do Gateway    | Coleta de dados de erros/debug ativo   |
+| 2  | Servidor Banco de Dados           | SQL Injection                         |
 
-  ID   Recurso                          Ponto de Entrada                                                   Nível de Confiança
-
-  ---- -------------------------------- ------------------------------------------------------------------ --------------------
-
-  1    Sensor                           Manipulação das Leituras                                           3, 4, 5, 12
-
-  2    Dispositivo Microcontrolador     Portas/Interface de comunicação                                    3, 4, 5, 12
-
-  3    Software do Microcontrolador     Spoofing de comunicação                                            2, 3, 5
-
-  4    Protocolo de Comunicação         Criptografia, DDoS, Jamming e Man in the Middle                    2, 3
-
-  5    Hardware do Gateway              Portas/Interface de comunicação                                    3, 4, 5
-
-  6    Sistema Operacional do Gateway   Autenticação / Acesso ao Sistema                                   2, 10
-
-  7    Broker MQTT                      Autenticação e autorização / criptografia / injeção de mensagens   2, 6, 9
-
-  8    Ambiente de Execução             Falta de atualização e patches                                     1, 2, 7
-
-  9    Software do Sistema do Gateway   Interface Web / Login                                              1, 2
-
-  10   Servidor Banco de Dados          SQL Injection                                                      1, 2, 8, 11
-
-
-
-  :  Pontos de Entrada
-
-:::
-
-
-
-::: {#tab:Tabela 6: Pontos de Saída}
-
-  ID   Recurso                          Ponto de Saída
-
-  ---- -------------------------------- --------------------------------------
-
-  1    Software do Sistema do Gateway   Coleta de dados de erros/debug ativo
-
-  2    Servidor Banco de Dados          SQL Injection
-
-
-
-  : Pontos de Saída
-
-:::
 
 ### Ativos e Níveis de Confiança
 
 Os ativos do sistema incluem dados, informações e componentes de hardware e software que precisam ser protegidos. A Tabela [7](#tab:ativos){reference-type="ref" reference="tab:ativos"} lista esses ativos e seus níveis de confiança pode ser visto na Tabela [8](#tab:Tabela 8: Níveis de Confiança){reference-type="ref" reference="tab:Tabela 8: Níveis de Confiança"}.
+
+| ID   | Nome                                           | Descrição                                                                                                         | Nível de Confiança             |
+|------|-----------------------------------------------|-------------------------------------------------------------------------------------------------------------------|-------------------------------|
+| 1    | Dados armazenados no SGBD                      | Dados armazenados no servidor de banco de dados                                                                    | 2, 8, 11                      |
+| 1.1  | Dados dos sensores                             | Leitura dos Sensores Armazenados no sistema                                                                        | 2, 8                          |
+| 2    | Dados e informações do software do sistema     | Login dos usuários e dados do sistema                                                                              | 1, 2, 9, 10, 11                |
+| 2.1  | Informações de Login                           | Credenciais de login e sua senha                                                                                   | 1, 2, 9, 10, 11                |
+| 2.2  | Dados dos sensores                             | Leitura dos Sensores Armazenados no sistema                                                                        | 1, 2                          |
+| 2.3  | Código-Fonte do sistema                        | Código-Fonte do sistema contendo informações críticas da funcionalidade do sistema                                 | 2, 7                          |
+| 3    | Dados e Informações do Broker                  | Informações críticas armazenadas no Broker                                                                         | 2, 6, 9                       |
+| 3.1  | Autenticação do Broker                         | Senhas de autenticação do Broker                                                                                   | 2, 6, 9                       |
+| 3.2  | Configurações do Broker                        | Arquivo de configurações do Broker - Mosquitto                                                                     | 2, 6, 9                       |
+| 4    | Dados e informações do sistema operacional     | Informações e Arquivos do sistema operacional                                                                      | 2, 10                         |
+| 4.1  | Autenticação do sistema operacional            | Informações de login do sistema operacional                                                                        | 2, 10                         |
+| 4.2  | Arquivos e Configurações                       | Arquivos e configurações armazenados no sistema operacional                                                        | 2, 10                         |
+| 4.3  | Controle do sistema operacional                | Controle do funcionamento do sistema operacional                                                                   | 2, 10                         |
+| 5    | Hardware do Gateway                            | Ponto de acesso a invasão via hardware                                                                             | 3, 4, 5                       |
+| 5.1  | Hardware Hacking                               | Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking | 3, 4, 5                       |
+| 6    | Software do Firmware                           | Dump do firmware                                                                                                   | 2, 3, 5                       |
+| 6.1  | Dump do firmware                               | Dump do firmware visando engenharia reversa e/ou modificação                                                       | 2, 3, 5                       |
+| 7    | Hardware do Microcontrolador                   | Ponto de acesso a invasão via hardware                                                                             | 3, 4, 5, 12                   |
+| 7.1  | Hardware Hacking                               | Acesso a portas de entrada de comunicação, módulos de comunicação, modificação do sistema visando Hardware Hacking | 3, 4, 5, 12                   |
+| 7.2  | Firmware Tampering                             | Manipulação do Firmware armazenado na memória do microcontrolador                                                  | 3, 12                         |
+| 7.3  | Spoofing nas portas de comunicação             | Manipulação das portas de comunicação via spoofing                                                                 | 3, 12                         |
+| 8    | Sensores                                       | Manipulação dos sensores                                                                                           | 3, 4, 5, 12                   |
+| 8.1  | Spoofing dos sensores                          | Falsificação das leituras                                                                                          | 3, 4, 5, 12                   |
+| 8.2  | Hardware Hacking                               | Modificação dos sensores e/ou do seu firmware                                                                      | 3, 12                         |
+| 9    | Comunicações                                   | Sobrecarga e distorção de sinais                                                                                   | 2, 3                          |
+| 9.1  | Disponibilidade de Comunicações                | DDoS e Jamming do canal de comunicação LoRa                                                                        | 2, 3                          |
+| 10   | Reputação do Sistema                           | Depreciação da reputação da organização                                                                            | 2, 3, 4, 5                    |
+| 10.1 | Vazamento de dados                             | Roubo e apropriação de informações confidenciais                                                                   | 2, 3, 4, 5                    |
+| 10.2 | Comprometer a integridade dos dados            | Sequestro e/ou corrompimento dos dados                                                                             | 2, 3, 4, 5                    |
+| 10.3 | Danos legais e a reputação do sistema          | Vazamento de informações que comprometam a LGPD e a reputação da organização/sistema                               | 2, 3, 4, 5                    |
+
+| ID   | Nome                                 | Descrição                                                                                       |
+|------|--------------------------------------|-------------------------------------------------------------------------------------------------|
+| 1    | Usuário do Sistema IoT               | Usuário com credenciais válidas para acessar o sistema IoT                                      |
+| 2    | Administrador do Sistema de Software | Usuário/Desenvolvedor com acesso ao sistema de software (SO, SGBD, Broker, firmware, ambiente de execução e sistema web) |
+| 3    | Administrador do Sistema de Hardware | Usuário/Desenvolvedor com acesso ao sistema de hardware (gateway, microcontrolador, sensor)    |
+| 4    | Instalador do sistema                | Responsável por instalar/testar o sistema                                                        |
+| 5    | Equipe de manutenção e suporte       | Responsáveis por executar manutenções e suporte ao usuário                                       |
+| 6    | Processo do Broker                   | Processo que executa o Broker MQTT Mosquitto                                                      |
+| 7    | Processo do Ambiente de Execução     | Processo que executa o Ambiente de Execução Node                                                 |
+| 8    | Processo do Banco de Dados           | Processo que executa o SGBD MySQL                                                                |
+| 9    | Conta do Broker                      | Informações de autenticação do Mosquitto                                                         |
+| 10   | Conta do SO                          | Conta de usuário do Linux                                                                        |
+| 11   | Conta do SGBD                        | Conta de usuário do MySQL                                                                        |
+| 12   | Sistema Embarcado                    | Firmware executado no microcontrolador                                                           |
+
 
 ### DFD - Diagrama de Fluxo de Dados
 
